@@ -1,0 +1,92 @@
+{
+  "status": "r2_video_baseline_prepared",
+  "protocol_version": "r2-video-baseline-v1",
+  "task": "distraction",
+  "dataset": "DCPT",
+  "modalities": [
+    "video"
+  ],
+  "label_scheme": "dcpt_video_6c_v1",
+  "class_names": [
+    "No task",
+    "Playing game",
+    "Messaging",
+    "Phone call",
+    "Reading",
+    "Eating"
+  ],
+  "feature_shape": [
+    10,
+    512
+  ],
+  "expected_counts": {
+    "train": 411,
+    "val": 145
+  },
+  "code": {
+    "base_commit": "c059c6cdd714f8d990c10078183520f0952df299",
+    "revision_label": "r2-video-baseline-v1.2"
+  },
+  "test_access": "forbidden",
+  "data": {
+    "manifest_path": "${R1_DCPT_ROOT}/dcpt_video_audio_train_val_v1.csv",
+    "release_record_path": "${R1_DCPT_ROOT}/R1_DATA_FROZEN.json",
+    "video_feature_root": "${R1_DCPT_ROOT}/video"
+  },
+  "model": {
+    "reuse": "distraction_video.tools.train_distraction_video_baseline.BaselineGRU",
+    "version": "v4",
+    "hidden_dim": 192,
+    "dropout": 0.25,
+    "bidirectional": true,
+    "pooling": "mean_max_last"
+  },
+  "normalization": {
+    "method": "per_feature_mean_std",
+    "fit_split": "train",
+    "use_valid_mask": true,
+    "epsilon": 1e-06
+  },
+  "training": {
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "first_seed": 11,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "early_stopping_patience": 15,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "CrossEntropyLoss",
+    "selection_metric": "val_clip_macro_f1"
+  },
+  "output_root": "${R2_VIDEO_OUTPUT_ROOT}",
+  "required_outputs": [
+    "resolved_config.json",
+    "run_manifest.json",
+    "coverage_record.json",
+    "best_val_predictions.jsonl",
+    "predictions_val.jsonl",
+    "best.pt",
+    "normalization.json",
+    "train.log",
+    "training_steps.jsonl",
+    "training_diagnostics.json",
+    "metrics.json",
+    "reload.json",
+    "per_subject_metrics.json",
+    "majority_baseline.json"
+  ],
+  "gates": {
+    "required": [
+      "R1_PASS",
+      "R2_VIDEO_CONFIG_CONFIRMED"
+    ],
+    "r1_pass_file": "${R1_PASS_FILE}",
+    "config_confirmation_file": "${R2_VIDEO_CONFIG_CONFIRMATION_FILE}",
+    "seed11_pass_file": "${R2_VIDEO_SEED11_PASS_FILE}"
+  }
+}

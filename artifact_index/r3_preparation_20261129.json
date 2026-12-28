@@ -1,0 +1,425 @@
+{
+  "status": "R3_PREPARATION_NOT_TEST_UNLOCKED",
+  "date_asia_shanghai": "2026-11-29",
+  "source_R2_status": "R2_PASS",
+  "candidate_count": 24,
+  "test_unlocked": false,
+  "weights_committed": false,
+  "source_snapshots": {
+    "distraction_video/tools/r2_video_baseline.py": "97e0d997f11d1c1ca59386361c67437b1244e8b246d2bfecfd32dbd51b3e0d0d",
+    "distraction_video/tools/train_distraction_video_baseline.py": "a76ac69433e62abfb271ff7046857c7a052ae9f85c310d3054617645a671aad4",
+    "distraction_video/configs/r2_video_baseline_v1.example.json": "b7979782034336ae2cbc986a68cb996f5341ea624ba23839145e442892b26976",
+    "tests/distraction_video/test_r2_video_baseline.py": "a31e9518f3eb450ee771d89393feb25e78c81f28fd4b2b58dbd6bf2457a39b3a"
+  },
+  "candidate_versions": [
+    {
+      "task": "distraction",
+      "model": "SimpleFusion",
+      "seed": 11,
+      "checkpoint_sha256": "33a3dbbe0abffd27abbbe10e96981b762aac8fdae360aac806c8f05c10358414",
+      "training_config_sha256": "67cd93bc19b65378005b0487df89862b497cf3c2e61bdadd5fc3df7bcfd80ebf",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "SimpleFusion",
+      "seed": 22,
+      "checkpoint_sha256": "812119c0ab7302c092ad7bb3037ab3796a40d5d4dfc3d257ce5e05388f406a07",
+      "training_config_sha256": "67cd93bc19b65378005b0487df89862b497cf3c2e61bdadd5fc3df7bcfd80ebf",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "SimpleFusion",
+      "seed": 33,
+      "checkpoint_sha256": "335f86dbf45d6eee5d50b38aa31dfeec29f34ac3684087808883d09ac0dc0652",
+      "training_config_sha256": "67cd93bc19b65378005b0487df89862b497cf3c2e61bdadd5fc3df7bcfd80ebf",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "DualModalMulT",
+      "seed": 11,
+      "checkpoint_sha256": "aa4878ac9ed0b91f5595e943aeaffaaea49698dcac55933ed42005129f61b1c4",
+      "training_config_sha256": "8973201bad952aa8d0c7d6ef5d40e32177061e91643a1d86a063e69e696d997c",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "DualModalMulT",
+      "seed": 22,
+      "checkpoint_sha256": "cb961292b50ff482fc1cacaf771970d3fd705000d47cb781c8391b84840fecab",
+      "training_config_sha256": "8973201bad952aa8d0c7d6ef5d40e32177061e91643a1d86a063e69e696d997c",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "DualModalMulT",
+      "seed": 33,
+      "checkpoint_sha256": "176764cd3294bd8f10237d8436b535478a78f9fa9bc4edeb40f9b4e89ecc9136",
+      "training_config_sha256": "8973201bad952aa8d0c7d6ef5d40e32177061e91643a1d86a063e69e696d997c",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "9085938268565173773ca2f1dc85b72cc9fca14c"
+      },
+      "normalizer_sha256": [
+        "f17a0a939fb2a774f92aa99b50eab4ff964cb241cd0088644a5c632822a3a55e",
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "AudioBaseline",
+      "seed": 11,
+      "checkpoint_sha256": "8498a267b96b318795ca89e8056cce3445b2168a247629d07d9c1a70e8bcc28d",
+      "training_config_sha256": "d2629b7b108baadb552bad57650e1dccf97041786f0eedc2ae06fee9e2c13606",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "e7a328ff84300628e886d4a67abea3e94c9eaad3"
+      },
+      "normalizer_sha256": [
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "AudioBaseline",
+      "seed": 22,
+      "checkpoint_sha256": "f69aeb3baa3ff44e26914cab2173793c208ec6dbb0ad7a5b2f968256618770d8",
+      "training_config_sha256": "d2629b7b108baadb552bad57650e1dccf97041786f0eedc2ae06fee9e2c13606",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "e7a328ff84300628e886d4a67abea3e94c9eaad3"
+      },
+      "normalizer_sha256": [
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "AudioBaseline",
+      "seed": 33,
+      "checkpoint_sha256": "55a38403063bf47899fae2f2e797ceeac10f9f4994c08976ef5681ea1c8e44d9",
+      "training_config_sha256": "d2629b7b108baadb552bad57650e1dccf97041786f0eedc2ae06fee9e2c13606",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "e7a328ff84300628e886d4a67abea3e94c9eaad3"
+      },
+      "normalizer_sha256": [
+        "b536db9327da0cce0fd9d1c04cf50f84d29d7dfd432cce43997690b4efc0a77e"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "VideoBaseline",
+      "seed": 11,
+      "checkpoint_sha256": "e3fccb3d0aaf5684d3e0328e71ee86c4f43a035b8a034703320dab42fe0cf7e8",
+      "training_config_sha256": "b7979782034336ae2cbc986a68cb996f5341ea624ba23839145e442892b26976",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "approved_snapshot",
+        "binding": {
+          "base_commit": "c059c6cdd714f8d990c10078183520f0952df299",
+          "revision_label": "r2-video-baseline-v1.2",
+          "entry_sha256": "97e0d997f11d1c1ca59386361c67437b1244e8b246d2bfecfd32dbd51b3e0d0d",
+          "model_source_sha256": "a76ac69433e62abfb271ff7046857c7a052ae9f85c310d3054617645a671aad4",
+          "test_source_sha256": "a31e9518f3eb450ee771d89393feb25e78c81f28fd4b2b58dbd6bf2457a39b3a",
+          "manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce"
+        }
+      },
+      "normalizer_sha256": [
+        "a7682ab74932928b4d04f736ee7e77c7f1a6a47bfb35773f9ae426362c73d9ce"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "VideoBaseline",
+      "seed": 22,
+      "checkpoint_sha256": "33b041d78e1591fda5c92908172acecfc9c98b2fe4ef2976b43bdfd1fc9de50c",
+      "training_config_sha256": "b7979782034336ae2cbc986a68cb996f5341ea624ba23839145e442892b26976",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "approved_snapshot",
+        "binding": {
+          "base_commit": "c059c6cdd714f8d990c10078183520f0952df299",
+          "revision_label": "r2-video-baseline-v1.2",
+          "entry_sha256": "97e0d997f11d1c1ca59386361c67437b1244e8b246d2bfecfd32dbd51b3e0d0d",
+          "model_source_sha256": "a76ac69433e62abfb271ff7046857c7a052ae9f85c310d3054617645a671aad4",
+          "test_source_sha256": "a31e9518f3eb450ee771d89393feb25e78c81f28fd4b2b58dbd6bf2457a39b3a",
+          "manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce"
+        }
+      },
+      "normalizer_sha256": [
+        "a7682ab74932928b4d04f736ee7e77c7f1a6a47bfb35773f9ae426362c73d9ce"
+      ]
+    },
+    {
+      "task": "distraction",
+      "model": "VideoBaseline",
+      "seed": 33,
+      "checkpoint_sha256": "e0e6fba54144edcecca322b0cbcdab1322fbd3c978704b6b9f79d355ab5994cf",
+      "training_config_sha256": "b7979782034336ae2cbc986a68cb996f5341ea624ba23839145e442892b26976",
+      "training_manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+      "source_version": {
+        "kind": "approved_snapshot",
+        "binding": {
+          "base_commit": "c059c6cdd714f8d990c10078183520f0952df299",
+          "revision_label": "r2-video-baseline-v1.2",
+          "entry_sha256": "97e0d997f11d1c1ca59386361c67437b1244e8b246d2bfecfd32dbd51b3e0d0d",
+          "model_source_sha256": "a76ac69433e62abfb271ff7046857c7a052ae9f85c310d3054617645a671aad4",
+          "test_source_sha256": "a31e9518f3eb450ee771d89393feb25e78c81f28fd4b2b58dbd6bf2457a39b3a",
+          "manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce"
+        }
+      },
+      "normalizer_sha256": [
+        "a7682ab74932928b4d04f736ee7e77c7f1a6a47bfb35773f9ae426362c73d9ce"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "VideoBaseline",
+      "seed": 11,
+      "checkpoint_sha256": "a57d435f90b10940d0e7eee7ba95187504177f24923489cd01e03e7711f0c49c",
+      "training_config_sha256": "19063142fa32491c5f7d52334380b3776391e091c2b175dde91165fcc1eff18c",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "856bed32ac70fc56e6a7c6413ea466439e6913bb"
+      },
+      "normalizer_sha256": [
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "VideoBaseline",
+      "seed": 22,
+      "checkpoint_sha256": "8d52e614c9d4653940e511dce8418306ebdf67ace0569243b0a7a05878ef6648",
+      "training_config_sha256": "19063142fa32491c5f7d52334380b3776391e091c2b175dde91165fcc1eff18c",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "856bed32ac70fc56e6a7c6413ea466439e6913bb"
+      },
+      "normalizer_sha256": [
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "VideoBaseline",
+      "seed": 33,
+      "checkpoint_sha256": "715f421c9093fcea54eceb1c3acd38c10bf1a79d5d5bc793593d036ceade931c",
+      "training_config_sha256": "19063142fa32491c5f7d52334380b3776391e091c2b175dde91165fcc1eff18c",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "856bed32ac70fc56e6a7c6413ea466439e6913bb"
+      },
+      "normalizer_sha256": [
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "CanBaseline",
+      "seed": 11,
+      "checkpoint_sha256": "245e52e8c9a6b5ce574a972f47d7984dacb8fb7890c56d3803ec1073c0b2c645",
+      "training_config_sha256": "26510cc009717d580cfcb4f88ba191dfd44c2fec85027d3eb740ca35763e4c5e",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "0f9367383fee08f89aa2747ea1d50bc4ae0c177b"
+      },
+      "normalizer_sha256": [
+        "a85c181d238e650f2acc4802e9c41f61b6654c39bef5c1d3583285764e6a0f7e"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "CanBaseline",
+      "seed": 22,
+      "checkpoint_sha256": "429dde69be2e4cae414d97bcf06463a93e3c4640fff57845870243bb2fe681b8",
+      "training_config_sha256": "26510cc009717d580cfcb4f88ba191dfd44c2fec85027d3eb740ca35763e4c5e",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "0f9367383fee08f89aa2747ea1d50bc4ae0c177b"
+      },
+      "normalizer_sha256": [
+        "a85c181d238e650f2acc4802e9c41f61b6654c39bef5c1d3583285764e6a0f7e"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "CanBaseline",
+      "seed": 33,
+      "checkpoint_sha256": "f70e358612cf5dc0c641f737588787f0fa8504c3d9b263d937a22a5873785eb8",
+      "training_config_sha256": "26510cc009717d580cfcb4f88ba191dfd44c2fec85027d3eb740ca35763e4c5e",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "0f9367383fee08f89aa2747ea1d50bc4ae0c177b"
+      },
+      "normalizer_sha256": [
+        "a85c181d238e650f2acc4802e9c41f61b6654c39bef5c1d3583285764e6a0f7e"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "SimpleFusion",
+      "seed": 11,
+      "checkpoint_sha256": "4e90fa6427d34c43996af21978b5dae51e452498c73467fe3ddcc490a6be066b",
+      "training_config_sha256": "cfef2cc34b3788b7a0174b895e78511e08aeef8a678cded8d615ff9d5c7382d8",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "SimpleFusion",
+      "seed": 22,
+      "checkpoint_sha256": "4f42098236f7664a68cac063d60d32f88871c8ab6b62abd2a9d32bacb3fb65ab",
+      "training_config_sha256": "cfef2cc34b3788b7a0174b895e78511e08aeef8a678cded8d615ff9d5c7382d8",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "SimpleFusion",
+      "seed": 33,
+      "checkpoint_sha256": "2149c5ca60747d7e8b3aa0e4a2841c5eafd3c96770e142f4b1a5dd3d4f2c0e26",
+      "training_config_sha256": "cfef2cc34b3788b7a0174b895e78511e08aeef8a678cded8d615ff9d5c7382d8",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "DualModalMulT",
+      "seed": 11,
+      "checkpoint_sha256": "2f1bec6f34f35e8337eda5155e008da332ed70bcb868324ec65c222abfda70ca",
+      "training_config_sha256": "20858a9b52029b5fda4b12d532d10b04ed183d506bed255a7feb3f7b06fe893d",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "DualModalMulT",
+      "seed": 22,
+      "checkpoint_sha256": "7877229a820cd23bacf5225382a378520e118ef2c5966c872d1b4ab934930b28",
+      "training_config_sha256": "20858a9b52029b5fda4b12d532d10b04ed183d506bed255a7feb3f7b06fe893d",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    },
+    {
+      "task": "fatigue",
+      "model": "DualModalMulT",
+      "seed": 33,
+      "checkpoint_sha256": "51ed8b298a2c14cf4d903ba8e52fe4a48ac0917bee6e20e90cfced1f8c7b5f07",
+      "training_config_sha256": "20858a9b52029b5fda4b12d532d10b04ed183d506bed255a7feb3f7b06fe893d",
+      "training_manifest_sha256": "201066ddb6bccb39f63db6a115662f0d6b5c33c55d47673374d143b04f646e7b",
+      "source_version": {
+        "kind": "git_commit",
+        "commit": "437ded4782357d1781d0f7f9b0974c262cc3f324"
+      },
+      "normalizer_sha256": [
+        "259f559a955627af705ec4e46be7ade9d9e3732bc0202d9968bc0d8e1dd92baa",
+        "7da45921a7be4cb75281f253ef260f2d16f981c9853b1279c9388bb167d7a960"
+      ]
+    }
+  ],
+  "data_status": {
+    "distraction": {
+      "train": 411,
+      "val": 145,
+      "test_candidates": 136,
+      "pairing_scope": "publisher_clip_level_only"
+    },
+    "fatigue": {
+      "train_windows": 1272,
+      "val_windows": 328,
+      "CAN_test_candidate_windows": 304,
+      "CAN_test_candidate_parents": 38,
+      "common_test_cohort_frozen": false,
+      "video_test_features_received": false
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model_name": "dual_modal_mult",
+  "config_version": "r2.1",
+  "label_scheme": "dcpt_video_6c_v1",
+  "class_task_ids": ["01", "03", "04", "05", "07", "08"],
+  "selection_metric": "val_clip_macro_f1_fixed_six_classes",
+  "input_dims": {
+    "video": 512,
+    "audio": 2048
+  },
+  "batch_size": 32,
+  "max_epochs": 100,
+  "patience": 15,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "model": {
+    "d_model": 30,
+    "num_heads": 5,
+    "cross_layers": 5,
+    "memory_layers": 5,
+    "dropout": 0,
+    "enable_a_from_b": true,
+    "enable_b_from_a": true,
+    "causal_attention": false
+  }
+}

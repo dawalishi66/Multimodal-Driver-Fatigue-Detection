@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 
 from driver_state.constants import (
-    DCPT_CLASSES, DCPT_WINDOW_MS, FATIGUE_PARENT_MS, FATIGUE_STRIDE_MS,
+    DCPT_LABEL_SCHEMES, DCPT_RAW_LABEL_SCHEME, DCPT_WINDOW_MS, FATIGUE_PARENT_MS, FATIGUE_STRIDE_MS,
     FATIGUE_WINDOW_MS, SCHEMA_VERSION, SPLITS, TASK_MODALITIES,
     ULDD_SPLIT_BY_SUBJECT, kss_label,
 )
@@ -132,12 +132,19 @@ def validate_metadata(
     task: str,
     feature_root: Path | str,
     min_valid_ratio: float = 0.95,
+    label_scheme: str | None = None,
 ) -> dict[str, Any]:
     """Return a JSON-serializable report; 0.95 is a preflight quality default."""
     if task not in REQUIRED_FIELDS:
         raise ValueError(f"unsupported task: {task}")
     if not math.isfinite(min_valid_ratio) or not 0 <= min_valid_ratio <= 1:
         raise ValueError("min_valid_ratio must be in [0,1]")
+    if label_scheme is not None and task != "distraction":
+        raise ValueError("label_scheme is only configurable for distraction")
+    resolved_scheme = label_scheme or DCPT_RAW_LABEL_SCHEME
+    if resolved_scheme not in DCPT_LABEL_SCHEMES:
+        raise ValueError(f"unsupported DCPT label_scheme: {resolved_scheme!r}")
+    distraction_classes = DCPT_LABEL_SCHEMES[resolved_scheme]
     report: dict[str, Any] = {
         "status": "FAIL", "scope": "structure_and_features_only",
         "schema_version": SCHEMA_VERSION, "task": task,
@@ -145,6 +152,8 @@ def validate_metadata(
         "min_valid_ratio": min_valid_ratio, "errors": [],
         "warnings": [], "limitations": list(LIMITATIONS),
     }
+    if task == "distraction":
+        report.update(label_scheme=resolved_scheme, num_classes=len(distraction_classes))
 
     def error(code: str, message: str, row_number: int | None = None) -> None:
         report["errors"].append({"code": code, "row": row_number, "message": message})
@@ -235,8 +244,10 @@ def validate_metadata(
             else:
                 if (start, end, duration, index) != (0, DCPT_WINDOW_MS, DCPT_WINDOW_MS, 0):
                     raise ValueError("DCPT uses one nominal [0,10000) ms clip; actual coverage belongs in features/QC")
-                if not 0 <= label_id < len(DCPT_CLASSES) or row["label_class"] != DCPT_CLASSES[label_id]:
-                    raise ValueError("DCPT label_id/class must match the fixed nine-class order")
+                if "label_scheme" in row and row["label_scheme"] != resolved_scheme:
+                    raise ValueError("metadata label_scheme differs from the requested validator scheme")
+                if not 0 <= label_id < len(distraction_classes) or row["label_class"] != distraction_classes[label_id]:
+                    raise ValueError("DCPT label_id/class must match the requested label scheme")
             valid = _boolean(row["valid"])
             ratio = float(row["valid_ratio"])
             if not math.isfinite(ratio) or not 0 <= ratio <= 1:
@@ -282,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--metadata", required=True, type=Path)
     parser.add_argument("--feature-root", required=True, type=Path)
     parser.add_argument("--min-valid-ratio", type=float, default=0.95)
+    parser.add_argument("--label-scheme", choices=tuple(DCPT_LABEL_SCHEMES))
     parser.add_argument("--report", type=Path)
     args = parser.parse_args(argv)
     if args.report and (args.report.suffix.lower() != ".json"
@@ -289,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--report must be a JSON output path distinct from the input metadata")
     try:
         report = validate_metadata(args.metadata, task=args.task, feature_root=args.feature_root,
-                                   min_valid_ratio=args.min_valid_ratio)
+                                   min_valid_ratio=args.min_valid_ratio, label_scheme=args.label_scheme)
     except ValueError as exc:
         parser.error(str(exc))
     text = json.dumps(report, ensure_ascii=False, indent=2)

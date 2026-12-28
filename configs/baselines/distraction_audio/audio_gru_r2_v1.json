@@ -1,0 +1,125 @@
+{
+  "schema_version": "dcpt_audio_r2_config_v1",
+  "config_id": "dcpt_audio_gru_r2_v1",
+  "stage": "R2",
+  "task": "DCPT distraction audio single-modality baseline",
+  "r2_config_status": "PENDING_PROJECT_OWNER",
+  "review_method": "AI",
+  "manual_review_performed": false,
+  "approval_request": {
+    "requested_by": "胡煦轩",
+    "deliver_to": "李坤洋",
+    "required_record": "R2_CONFIG_CONFIRMED",
+    "requested_scope": [
+      "train/validation audio interface",
+      "AudioGRUBaseline configuration",
+      "real 556-file preflight",
+      "seeds 11, 22, 33 after confirmation"
+    ],
+    "issued_as_approval": false
+  },
+  "release": {
+    "release_version": "dcpt_video_audio_v1",
+    "r1_pass_file": "R1_PASS.json",
+    "r1_pass_sha256": "31f9dcd2182962c6edcc1e0a737020be26880f9d7aff0281156e183dc4bc8788",
+    "manifest_sha256": "2b319343ad772f3b788aaa84a6510552853bb0596c10b39e3b41ae91f3bbf7ce",
+    "audio_feature_version": "panns_cnn14_16k_v1",
+    "data_frozen": true,
+    "test_locked": true
+  },
+  "data": {
+    "manifest": "dcpt_video_audio_train_val_v1.csv",
+    "release_record": "R1_DATA_FROZEN.json",
+    "audio_feature_root": "audio",
+    "audio_feature_path_field": "audio_feature_path",
+    "audio_feature_sha256_field": "audio_feature_sha256",
+    "allowed_splits": ["train", "val"],
+    "expected_train_samples": 411,
+    "expected_val_samples": 145,
+    "expected_train_subjects": 24,
+    "expected_val_subjects": 8,
+    "audio_shape": [5, 2048],
+    "audio_arrays": ["x", "time_s", "valid_mask", "support_s", "observed_fraction"],
+    "verify_every_feature_sha256": true,
+    "video_paths_are_not_opened_by_audio_dataset": true
+  },
+  "task_mapping": {
+    "label_scheme": "dcpt_video_6c_v1",
+    "task_ids": ["01", "03", "04", "05", "07", "08"],
+    "class_names": ["No task", "Playing game", "Messaging", "Phone call", "Reading", "Eating"]
+  },
+  "preprocessing": {
+    "normalizer": "masked_zscore_v1",
+    "fit_split": "train",
+    "fit_population": "valid_tokens_only",
+    "invalid_position_policy": "zero_after_transform",
+    "expected_valid_token_count": 2055,
+    "expected_zero_variance_dimensions": 873,
+    "feature_dim": 2048,
+    "r1_normalizer_reference": "audio_normalizer.json"
+  },
+  "model": {
+    "name": "AudioGRUBaseline",
+    "implementation": "driver_state.models.unimodal.audio_gru.AudioGRUBaseline",
+    "input_dim": 2048,
+    "input_time_steps": 5,
+    "hidden_dim": 192,
+    "dropout": 0.25,
+    "num_classes": 6,
+    "pooling": "mean_max_last",
+    "bidirectional": true,
+    "invalid_handling": "zero_invalid_before_projection_pack_to_last_valid_pool_valid_only"
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0005,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "early_stopping_patience": 15,
+    "seeds": [11, 22, 33],
+    "selection_split": "val",
+    "selection_metric": "val_clip_macro_f1_fixed_six_classes",
+    "selection_class_order": ["No task", "Playing game", "Messaging", "Phone call", "Reading", "Eating"],
+    "test_metrics_enabled": false,
+    "seed11_must_complete_before_later_seeds": true,
+    "later_seeds_bind_seed11_record_sha256": true
+  },
+  "evaluation": {
+    "scope": "train/validation only",
+    "metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "macro_f1_fixed_six_classes",
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "confusion_matrix_fixed_six_classes",
+      "per_subject_metrics",
+      "train_only_majority_baseline"
+    ],
+    "aggregation_across_seeds": "mean_and_sample_standard_deviation_ddof_1",
+    "official_test_evaluation": false
+  },
+  "gates": {
+    "r1_pass_required": true,
+    "r2_config_confirmation_required_before_training": true,
+    "test_access_allowed": false,
+    "formal_training_allowed_before_confirmation": false,
+    "data_freeze_changes_allowed": false,
+    "feature_reextraction_allowed": false,
+    "label_split_mask_or_exclusion_changes_allowed": false
+  },
+  "code_binding": {
+    "base_r1_release_commit": "7e875742eaecd3eb30e058b88d258c12e0f2dd84",
+    "branch": "codex/r2-audio-config-preflight",
+    "entrypoint_sha256": {
+      "src/driver_state/data/distraction_audio.py": "f48870adc048b1b5cc10b0dea49a3aede8c8fd2357542e0cca0c3fac0ab1748d",
+      "src/driver_state/models/unimodal/audio_gru.py": "7be3cd6afd88cc58247bb03737a1b0639f9ff2c47e96e45f91ab4f4ffbfd0cb6",
+      "tools/baselines/distraction_audio/prepare.py": "d4ff1066ca3981190c7a9b6e70b5f68431495e2a85b18794d587d72fcf10fd15",
+      "tools/baselines/distraction_audio/train.py": "cfe5b8f09de515fd2d9f5a6c6700695c313e951cb9e0b0697815a11cb07b89ac",
+      "tests/test_audio_gru_r2.py": "8c34b085ca4e30c73c4b0e9d3814149c345a94674af30d00b63cd95df2975216"
+    },
+    "resolved_git_commit_recorded_in_preflight_report": true
+  }
+}

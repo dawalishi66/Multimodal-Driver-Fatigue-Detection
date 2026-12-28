@@ -1,5 +1,5 @@
-"""Place modality baseline implementations/adapters here after source auditing."""
-"""Single-modality model namespace reserved for shared adapters.
+"""Single-modality model implementations."""
 
-Task-specific reference baselines live under driver_state.baselines.
-"""
+from .audio_gru import AudioGRUBaseline
+
+__all__ = ["AudioGRUBaseline"]
