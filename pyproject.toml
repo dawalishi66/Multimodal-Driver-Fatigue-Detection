@@ -31,7 +31,11 @@ train = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["driver_state*", "distraction_video*"]
+
+[tool.setuptools.package-data]
+distraction_video = ["configs/*.json"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

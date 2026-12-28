@@ -26,6 +26,14 @@ DCPT_CLASSES = (
     "No task", "Watching video", "Playing game", "Messaging", "Phone call",
     "Listening to radio", "Reading", "Eating", "Chatting with passenger",
 )
+DCPT_FORMAL_TASK_IDS = ("01", "03", "04", "05", "07", "08")
+DCPT_FORMAL_CLASSES = tuple(DCPT_CLASSES[int(task) - 1] for task in DCPT_FORMAL_TASK_IDS)
+DCPT_LABEL_SCHEME = "dcpt_video_6c_v1"
+DCPT_RAW_LABEL_SCHEME = "dcpt_raw_9task_v1"
+DCPT_LABEL_SCHEMES = {
+    DCPT_LABEL_SCHEME: DCPT_FORMAL_CLASSES,
+    DCPT_RAW_LABEL_SCHEME: DCPT_CLASSES,
+}
 TASK_MODALITIES = {"fatigue": ("video", "can"), "distraction": ("video", "audio")}
 
 
@@ -38,3 +46,12 @@ def kss_label(score: float) -> tuple[int, str]:
         raise ValueError("KSS must be finite and in [1, 9]")
     label_id = 0 if value < 4 else (1 if value < 7 else 2)
     return label_id, KSS_CLASSES[label_id]
+
+
+def dcpt_formal_label(task_id: str) -> tuple[int, str]:
+    """Map a retained DCPT raw task to its six-class label."""
+    normalized = str(task_id).zfill(2)
+    if normalized not in DCPT_FORMAL_TASK_IDS:
+        raise ValueError("formal DCPT includes raw tasks 01/03/04/05/07/08")
+    label_id = DCPT_FORMAL_TASK_IDS.index(normalized)
+    return label_id, DCPT_FORMAL_CLASSES[label_id]

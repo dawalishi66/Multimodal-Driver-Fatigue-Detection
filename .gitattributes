@@ -8,3 +8,6 @@
 *.txt text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+
+# Keep the archived CSV bytes matched to its published SHA-256.
+results/r3_can_test_summary_20261203.csv -text

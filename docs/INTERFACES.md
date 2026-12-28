@@ -1,5 +1,7 @@
 # 公共接口（schema 0.2.0）
 
+正式分心任务使用 `dcpt_video_6c_v1`：原始任务01/03/04/05/07/08依次映射0–5。原始九任务配置仅用于来源审计。实际输入为疲劳video `[6,96]`、CAN `[300,9]`；分心video `[10,512]`、audio `[5,2048]`。以下五数组契约保持一致；R3新增独立评测入口，不解除原训练Dataset的test锁，见 [R3评测与验收](R3_EVALUATION.md)。
+
 ## CSV metadata
 
 每个文件只包含一个任务中的一个模态，UTF-8 编码。疲劳文件推荐名 `metadata/<modality>_windows_30s_v1.csv`；分心使用 `windows_10s`。固定列由 `driver_state.schemas` 提供，允许附加列。

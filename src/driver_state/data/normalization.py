@@ -46,12 +46,13 @@ class MaskedStandardizer:
         squared_sums = np.zeros(len(names), dtype=np.float64)
         valid_token_count = 0
         for index in range(len(dataset)):
-            inputs = dataset[index].get("inputs", {})
+            sample = dataset[index]
+            inputs = sample.get("inputs", sample)
             if modality not in inputs:
                 raise ValueError(f"dataset sample does not contain modality {modality!r}")
             stream = inputs[modality]
-            x = stream["x"].numpy()
-            mask = stream["valid_mask"].numpy()
+            x = np.asarray(stream["x"])
+            mask = np.asarray(stream["valid_mask"])
             if x.ndim != 2 or mask.shape != x.shape[:-1] or mask.dtype != np.bool_:
                 raise ValueError(f"invalid {modality} x/valid_mask interface")
             valid = x[mask].astype(np.float64, copy=False)

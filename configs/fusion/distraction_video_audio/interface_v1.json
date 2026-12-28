@@ -1,0 +1,20 @@
+{
+  "config_version": "1.0.1",
+  "task": "distraction",
+  "dataset": "DCPT",
+  "label_scheme": "dcpt_video_6c_v1",
+  "class_count": 6,
+  "class_names": ["No task", "Playing game", "Messaging", "Phone call", "Reading", "Eating"],
+  "modalities": {
+    "video": {"shape": [10, 512], "dtype": "float32"},
+    "audio": {"shape": [5, 2048], "dtype": "float32"}
+  },
+  "window_ms": 10000,
+  "time_reference": "sample_relative",
+  "normalization": "masked_zscore_v1",
+  "normalization_stage": "model_input_adapter",
+  "fit_normalization_split": "train",
+  "allowed_model_splits": ["train", "val"],
+  "formal_manifest_requires": "R1_DATA_FROZEN",
+  "real_model_preflight_requires": ["R1_DATA_FROZEN", "R1_INTERFACE_READY"]
+}

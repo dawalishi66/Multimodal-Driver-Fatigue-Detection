@@ -1,0 +1,34 @@
+{
+  "artifact_id": "r3_uldd_can_test_baseline_20261203",
+  "version": "r3.20261203",
+  "task": "fatigue",
+  "dataset": "UL-DD",
+  "model": "CAN-only GRU",
+  "feature_version": "uldd_can_10hz_boxcar_1.0.0",
+  "label_scheme": "uldd_kss_4_7_v1",
+  "split": "test",
+  "evaluation_unit": "parent_240s",
+  "windows_per_seed": 304,
+  "parents_per_seed": 38,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "sample_std_ddof": 1,
+  "formal_baseline_results_verified": 3,
+  "formal_model_runs_planned": 24,
+  "formal_model_runs_pending_acceptance": 21,
+  "r3_final_acceptance": false,
+  "archived_on": "2026-12-03",
+  "frozen_private_code_commit": "ac5ebec727f3667c724cfc938e80909b638343af",
+  "frozen_plan_sha256": "be2587450dd44108b72403db68784127807b6eff2c44eff2ebc99a86037327a4",
+  "test_manifest_sha256": "d8c42c7fb210f3f7b967d911877828620b38dd1966c41f0d82efd6a6713203bd",
+  "public_summary": {
+    "path": "results/r3_can_test_summary_20261203.csv",
+    "bytes": 309,
+    "sha256": "d11523764b3c31c2b7ee03e4f0232ab7868036dd33638b634c5b228b7c21cccb"
+  },
+  "private_evidence_reference": "R3 formal execution archive / CAN_results",
+  "summary_scope": "three seed-level aggregates; predictions and execution receipts are in the team archive"
+}
